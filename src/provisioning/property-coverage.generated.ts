@@ -640,8 +640,11 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'RoleArn',
         'Tags',
       ]),
-      sdkUnwired: new Map<string, string>(),
-      createOnlyDrops: new Set<string>(),
+      sdkUnwired: new Map<string, string>([
+        ['CpuConfigurations', 'not yet implemented by cdkd'],
+        ['WorkloadIdentityTemplateArn', 'not yet implemented by cdkd'],
+      ]),
+      createOnlyDrops: new Set<string>(['CpuConfigurations']),
       readOnly: new Set<string>([
         'AgentRuntimeArn',
         'AgentRuntimeId',
@@ -1271,6 +1274,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'Volumes',
       ]),
       sdkUnwired: new Map<string, string>([
+        ['AvailabilityZoneId', 'not yet implemented by cdkd'],
         [
           'ElasticGpuSpecifications',
           'AWS Elastic GPU end-of-life (announced 2023-11); no replacement API',
@@ -1281,6 +1285,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         ],
       ]),
       createOnlyDrops: new Set<string>([
+        'AvailabilityZoneId',
         'ElasticGpuSpecifications',
         'ElasticInferenceAccelerators',
       ]),
@@ -2077,6 +2082,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'DNSName',
         'Id',
         'LustreMountName',
+        'OntapInterclusterIpAddresses',
         'ResourceARN',
         'RootVolumeId',
       ]),
@@ -2827,7 +2833,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         ],
       ]),
       createOnlyDrops: new Set<string>(),
-      readOnly: new Set<string>(['Arn']),
+      readOnly: new Set<string>(['Arn', 'LogGroupArn']),
       primaryIdentifier: new Set<string>(['LogGroupName']),
       ccRouteUnavailable: false,
     },
@@ -3380,6 +3386,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
           'AccessControl',
           'Legacy canned ACL; AWS disables ACLs by default since 2023-04 — use BucketOwnershipControls + BucketPolicy / PublicAccessBlockConfiguration instead',
         ],
+        ['DefaultStorageClass', 'not yet implemented by cdkd'],
         [
           'MetadataTableConfiguration',
           'V1 S3 Metadata, which the schema says to replace with MetadataConfiguration; S3 answered V1APIsNotAllowed where it was probed, so an SDK path could not be verified. Stays on Cloud Control',
