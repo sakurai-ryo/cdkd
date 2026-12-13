@@ -156,6 +156,11 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
         'AuthorizerConfiguration.CustomJWTAuthorizer.AllowedWorkloadConfiguration.HostingEnvironments',
         ['Arn'],
       ],
+      ['AuthorizerConfiguration.CustomJWTAuthorizer.CertificateConfigurations.S3', ['Uri']],
+      [
+        'AuthorizerConfiguration.CustomJWTAuthorizer.CertificateConfigurations.SecretsManager',
+        ['SecretArn'],
+      ],
       [
         'AuthorizerConfiguration.CustomJWTAuthorizer.CustomClaims',
         ['AuthorizingClaimMatchValue', 'InboundTokenClaimName', 'InboundTokenClaimValueType'],
@@ -169,6 +174,7 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
         ['Domain', 'PrivateEndpoint'],
       ],
       ['CapacityProviderConfiguration', ['CapacityProviderArn']],
+      ['CpuConfigurations', ['Architecture']],
       ['FilesystemConfigurations.CapacityProviderVolume', ['MountPath', 'VolumeName']],
       ['FilesystemConfigurations.EfsAccessPoint', ['AccessPointArn', 'MountPath']],
       ['FilesystemConfigurations.S3BucketMount', ['Bucket', 'MountPath']],
@@ -339,6 +345,10 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
   [
     'AWS::Cognito::UserPool',
     new Map<string, readonly string[]>([
+      ['AcrConfiguration.Level1', ['AcrValue']],
+      ['AcrConfiguration.Level2', ['AcrValue']],
+      ['AcrConfiguration.Level3', ['AcrValue']],
+      ['AcrConfiguration.Level4', ['AcrValue']],
       ['SmsConfiguration.EumsSms', ['CallerArn']],
       ['UserAttributeUpdateSettings', ['AttributesRequireVerificationBeforeUpdate']],
     ]),

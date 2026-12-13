@@ -38,7 +38,7 @@ export const CREATE_ONLY_PATHS_SNAPSHOT: ReadonlyMap<
     'AWS::BedrockAgentCore::Evaluator',
     [['EvaluatorConfig', 'Derived', 'BaseEvaluatorId'], ['EvaluatorName']],
   ],
-  ['AWS::BedrockAgentCore::Runtime', [['AgentRuntimeName']]],
+  ['AWS::BedrockAgentCore::Runtime', [['AgentRuntimeName'], ['CpuConfigurations']]],
   ['AWS::Budgets::Budget', [['Budget', 'BudgetName'], ['NotificationsWithSubscribers']]],
   [
     'AWS::CertificateManager::Certificate',
@@ -103,6 +103,7 @@ export const CREATE_ONLY_PATHS_SNAPSHOT: ReadonlyMap<
     'AWS::EC2::Instance',
     [
       ['AvailabilityZone'],
+      ['AvailabilityZoneId'],
       ['CpuOptions'],
       ['ElasticGpuSpecifications'],
       ['ElasticInferenceAccelerators'],
