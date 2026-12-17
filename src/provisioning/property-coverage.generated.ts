@@ -640,8 +640,11 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'RoleArn',
         'Tags',
       ]),
-      sdkUnwired: new Map<string, string>(),
-      createOnlyDrops: new Set<string>(),
+      sdkUnwired: new Map<string, string>([
+        ['CpuConfigurations', 'not yet implemented by cdkd'],
+        ['WorkloadIdentityTemplateArn', 'not yet implemented by cdkd'],
+      ]),
+      createOnlyDrops: new Set<string>(['CpuConfigurations']),
       readOnly: new Set<string>([
         'AgentRuntimeArn',
         'AgentRuntimeId',
@@ -984,7 +987,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'WebAuthnRelyingPartyID',
         'WebAuthnUserVerification',
       ]),
-      sdkUnwired: new Map<string, string>(),
+      sdkUnwired: new Map<string, string>([['AcrConfiguration', 'not yet implemented by cdkd']]),
       createOnlyDrops: new Set<string>(),
       readOnly: new Set<string>(['Arn', 'ProviderName', 'ProviderURL', 'UserPoolId']),
       primaryIdentifier: new Set<string>(['UserPoolId']),
@@ -1025,8 +1028,11 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'State',
         'Tags',
       ]),
-      sdkUnwired: new Map<string, string>(),
-      createOnlyDrops: new Set<string>(),
+      sdkUnwired: new Map<string, string>([
+        ['CrossRegionCopyConfiguration', 'not yet implemented by cdkd'],
+        ['PolicyClass', 'not yet implemented by cdkd'],
+      ]),
+      createOnlyDrops: new Set<string>(['PolicyClass']),
       readOnly: new Set<string>(['Arn', 'PolicyId']),
       primaryIdentifier: new Set<string>(['PolicyId']),
       ccRouteUnavailable: false,
@@ -1072,11 +1078,11 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
       readOnly: new Set<string>([
         'ClusterResourceId',
         'Endpoint',
-        'Id',
+        'PortAsString',
         'ReadEndpoint',
         'ServerlessV2PlatformVersion',
       ]),
-      primaryIdentifier: new Set<string>(['Id']),
+      primaryIdentifier: new Set<string>(['DBClusterIdentifier']),
       ccRouteUnavailable: true,
     },
   ],
@@ -1271,6 +1277,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'Volumes',
       ]),
       sdkUnwired: new Map<string, string>([
+        ['AvailabilityZoneId', 'not yet implemented by cdkd'],
         [
           'ElasticGpuSpecifications',
           'AWS Elastic GPU end-of-life (announced 2023-11); no replacement API',
@@ -1281,6 +1288,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         ],
       ]),
       createOnlyDrops: new Set<string>([
+        'AvailabilityZoneId',
         'ElasticGpuSpecifications',
         'ElasticInferenceAccelerators',
       ]),
@@ -1897,8 +1905,11 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'UnhealthyThresholdCount',
         'VpcId',
       ]),
-      sdkUnwired: new Map<string, string>(),
-      createOnlyDrops: new Set<string>(),
+      sdkUnwired: new Map<string, string>([
+        ['QuicCidEncryption', 'not yet implemented by cdkd'],
+        ['QuicCidEncryptionEnabled', 'not yet implemented by cdkd'],
+      ]),
+      createOnlyDrops: new Set<string>(['QuicCidEncryptionEnabled']),
       readOnly: new Set<string>([
         'LoadBalancerArns',
         'TargetGroupArn',
@@ -2077,6 +2088,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'DNSName',
         'Id',
         'LustreMountName',
+        'OntapInterclusterIpAddresses',
         'ResourceARN',
         'RootVolumeId',
       ]),
@@ -2323,7 +2335,9 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         'RoleName',
         'Tags',
       ]),
-      sdkUnwired: new Map<string, string>(),
+      sdkUnwired: new Map<string, string>([
+        ['MaxSigninSessionDuration', 'not yet implemented by cdkd'],
+      ]),
       createOnlyDrops: new Set<string>(),
       readOnly: new Set<string>(['Arn', 'RoleId']),
       primaryIdentifier: new Set<string>(['RoleName']),
@@ -2827,7 +2841,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
         ],
       ]),
       createOnlyDrops: new Set<string>(),
-      readOnly: new Set<string>(['Arn']),
+      readOnly: new Set<string>(['Arn', 'LogGroupArn']),
       primaryIdentifier: new Set<string>(['LogGroupName']),
       ccRouteUnavailable: false,
     },
@@ -3031,6 +3045,8 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
           'DomainIAMRoleName',
           'the IAM role RDS uses to call AWS Directory Service for the Domain join; verifying it needs a provisioned directory, dedicated infrastructure the backfill campaign leaves out of scope by maintainer decision (go-to-k/cdkd#5639). Kept unhandled so a template declaring it keeps its Cloud Control route',
         ],
+        ['EnableInternetAccessGateway', 'not yet implemented by cdkd'],
+        ['EnableVPCNetworking', 'not yet implemented by cdkd'],
         [
           'ScalingConfiguration',
           'Aurora Serverless v1 only (EngineMode serverless), retired by AWS: no aurora-mysql or aurora-postgresql engine version supports the serverless engine mode (DescribeDBEngineVersions, us-east-1, 2026-11-06). Aurora Serverless v2 uses ServerlessV2ScalingConfiguration',
@@ -3380,6 +3396,7 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
           'AccessControl',
           'Legacy canned ACL; AWS disables ACLs by default since 2023-04 — use BucketOwnershipControls + BucketPolicy / PublicAccessBlockConfiguration instead',
         ],
+        ['DefaultStorageClass', 'not yet implemented by cdkd'],
         [
           'MetadataTableConfiguration',
           'V1 S3 Metadata, which the schema says to replace with MetadataConfiguration; S3 answered V1APIsNotAllowed where it was probed, so an SDK path could not be verified. Stays on Cloud Control',
@@ -3487,7 +3504,9 @@ export const PROPERTY_COVERAGE_BY_TYPE: ReadonlyMap<string, PropertyCoverage> = 
     'AWS::S3Vectors::VectorBucket',
     {
       handled: new Set<string>(['EncryptionConfiguration', 'Tags', 'VectorBucketName']),
-      sdkUnwired: new Map<string, string>(),
+      sdkUnwired: new Map<string, string>([
+        ['LoggingConfiguration', 'not yet implemented by cdkd'],
+      ]),
       createOnlyDrops: new Set<string>(),
       readOnly: new Set<string>(['CreationTime', 'VectorBucketArn']),
       primaryIdentifier: new Set<string>(['VectorBucketArn']),
