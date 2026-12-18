@@ -156,6 +156,11 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
         'AuthorizerConfiguration.CustomJWTAuthorizer.AllowedWorkloadConfiguration.HostingEnvironments',
         ['Arn'],
       ],
+      ['AuthorizerConfiguration.CustomJWTAuthorizer.CertificateConfigurations.S3', ['Uri']],
+      [
+        'AuthorizerConfiguration.CustomJWTAuthorizer.CertificateConfigurations.SecretsManager',
+        ['SecretArn'],
+      ],
       [
         'AuthorizerConfiguration.CustomJWTAuthorizer.CustomClaims',
         ['AuthorizingClaimMatchValue', 'InboundTokenClaimName', 'InboundTokenClaimValueType'],
@@ -169,6 +174,7 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
         ['Domain', 'PrivateEndpoint'],
       ],
       ['CapacityProviderConfiguration', ['CapacityProviderArn']],
+      ['CpuConfigurations', ['Architecture']],
       ['FilesystemConfigurations.CapacityProviderVolume', ['MountPath', 'VolumeName']],
       ['FilesystemConfigurations.EfsAccessPoint', ['AccessPointArn', 'MountPath']],
       ['FilesystemConfigurations.S3BucketMount', ['Bucket', 'MountPath']],
@@ -339,6 +345,10 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
   [
     'AWS::Cognito::UserPool',
     new Map<string, readonly string[]>([
+      ['AcrConfiguration.Level1', ['AcrValue']],
+      ['AcrConfiguration.Level2', ['AcrValue']],
+      ['AcrConfiguration.Level3', ['AcrValue']],
+      ['AcrConfiguration.Level4', ['AcrValue']],
       ['SmsConfiguration.EumsSms', ['CallerArn']],
       ['UserAttributeUpdateSettings', ['AttributesRequireVerificationBeforeUpdate']],
     ]),
@@ -353,11 +363,13 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
   [
     'AWS::DLM::LifecyclePolicy',
     new Map<string, readonly string[]>([
+      ['CrossRegionCopyConfiguration.CopyInterval', ['Interval', 'IntervalUnit']],
       ['Exclusions.ExcludeTags', ['Key', 'Value']],
       ['PolicyDetails.Actions', ['CrossRegionCopy', 'Name']],
       ['PolicyDetails.Actions.CrossRegionCopy', ['EncryptionConfiguration', 'Target']],
       ['PolicyDetails.Actions.CrossRegionCopy.EncryptionConfiguration', ['Encrypted']],
       ['PolicyDetails.Actions.CrossRegionCopy.RetainRule', ['Interval', 'IntervalUnit']],
+      ['PolicyDetails.CrossRegionCopyConfiguration.CopyInterval', ['Interval', 'IntervalUnit']],
       ['PolicyDetails.EventSource', ['Type']],
       ['PolicyDetails.EventSource.Parameters', ['EventType', 'SnapshotOwner']],
       ['PolicyDetails.Exclusions.ExcludeTags', ['Key', 'Value']],
@@ -629,6 +641,10 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
       ['DefaultActions.JwtValidationConfig', ['Issuer', 'JwksEndpoint']],
       ['DefaultActions.JwtValidationConfig.AdditionalClaims', ['Format', 'Name', 'Values']],
       ['DefaultActions.RedirectConfig', ['StatusCode']],
+      [
+        'MutualAuthentication.ClientCertificateIdentityFilters',
+        ['Action', 'Field', 'MatchType', 'Value'],
+      ],
       ['Tags', ['Key', 'Value']],
     ]),
   ],
@@ -1466,12 +1482,18 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
       ['ReplicationConfiguration', ['Role', 'Rules']],
       ['ReplicationConfiguration.Rules', ['Destinations']],
       ['ReplicationConfiguration.Rules.Destinations', ['DestinationTableBucketARN']],
+      ['ReplicationConfiguration.Rules.Destinations.Metrics', ['Status']],
       ['Tags', ['Key', 'Value']],
     ]),
   ],
   [
     'AWS::S3Vectors::VectorBucket',
-    new Map<string, readonly string[]>([['Tags', ['Key', 'Value']]]),
+    new Map<string, readonly string[]>([
+      ['LoggingConfiguration', ['TargetBucket', 'TargetObjectKeyFormat', 'TargetPrefix']],
+      ['LoggingConfiguration.TargetObjectKeyFormat', ['PartitionedPrefix']],
+      ['LoggingConfiguration.TargetObjectKeyFormat.PartitionedPrefix', ['PartitionDateSource']],
+      ['Tags', ['Key', 'Value']],
+    ]),
   ],
   [
     'AWS::Scheduler::Schedule',

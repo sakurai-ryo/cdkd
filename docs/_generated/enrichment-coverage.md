@@ -21,7 +21,7 @@ Gap severity depends on the tier. A gap on an **SDK-backed** type (`sdk-fallback
 - No computed attribute (Ref == physicalId is correct): **18**
 - **Pure-CC latent gaps (unenriched-computed, blocks CI): 0**
 - SDK-fallback gaps (informational, #614 path only): **81**
-- Types with allow-listed (not-a-gap) attributes: **91**
+- Types with allow-listed (not-a-gap) attributes: **90**
 
 ## Pure-CC latent gaps
 
@@ -51,7 +51,7 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::Cognito::UserPool` | `Arn`, `ProviderName`, `ProviderURL` |
 | `AWS::Connect::Instance` | `CreatedTime`, `Id`, `InstanceStatus`, `ServiceRole` |
 | `AWS::DLM::LifecyclePolicy` | `Arn` |
-| `AWS::DocDB::DBCluster` | `ClusterResourceId`, `Endpoint`, `ReadEndpoint`, `ServerlessV2PlatformVersion` |
+| `AWS::DocDB::DBCluster` | `ClusterResourceId`, `Endpoint`, `PortAsString`, `ReadEndpoint`, `ServerlessV2PlatformVersion` |
 | `AWS::DocDB::DBInstance` | `Endpoint`, `Port` |
 | `AWS::DynamoDB::GlobalTable` | `Arn`, `StreamArn`, `TableId` |
 | `AWS::DynamoDB::Table` | `Arn` |
@@ -72,7 +72,7 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::Events::Archive` | `Arn` |
 | `AWS::Events::EventBus` | `Arn` |
 | `AWS::Events::Rule` | `RuleName` |
-| `AWS::FSx::FileSystem` | `DNSName`, `LustreMountName`, `ResourceARN`, `RootVolumeId` |
+| `AWS::FSx::FileSystem` | `DNSName`, `LustreMountName`, `OntapInterclusterIpAddresses`, `ResourceARN`, `RootVolumeId` |
 | `AWS::IAM::AccessKey` | `SecretAccessKey` |
 | `AWS::IAM::Group` | `Arn` |
 | `AWS::IAM::InstanceProfile` | `Arn` |
@@ -92,7 +92,7 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::Logs::Delivery` | `Arn`, `DeliveryDestinationType` |
 | `AWS::Logs::DeliveryDestination` | `Arn` |
 | `AWS::Logs::DeliverySource` | `Arn`, `ResourceArns`, `Service`, `Status`, `StatusReason` |
-| `AWS::Logs::LogGroup` | `Arn` |
+| `AWS::Logs::LogGroup` | `Arn`, `LogGroupArn` |
 | `AWS::Neptune::DBCluster` | `ClusterResourceId`, `Endpoint`, `Port`, `ReadEndpoint` |
 | `AWS::Neptune::DBInstance` | `Endpoint`, `Port` |
 | `AWS::RDS::DBCluster` | `DBClusterArn` |
@@ -152,13 +152,13 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::CloudFront::OriginAccessControl` | yes | enriched | `Id` (OK) |
 | `AWS::CloudTrail::Trail` | yes | sdk-fallback-gap | `Arn` (GAP), `SnsTopicArn` (GAP) |
 | `AWS::CloudWatch::Alarm` | yes | sdk-fallback-gap | `Arn` (GAP) |
-| `AWS::CloudWatch::AnomalyDetector` | yes | enriched | `Id` (allow) |
+| `AWS::CloudWatch::AnomalyDetector` | yes | enriched | `AnomalyDetectorId` (allow) |
 | `AWS::CodeBuild::Project` | yes | sdk-fallback-gap | `Arn` (GAP) |
 | `AWS::CodeCommit::Repository` | yes | sdk-fallback-gap | `Arn` (GAP), `CloneUrlHttp` (GAP), `CloneUrlSsh` (GAP), `Name` (GAP), `RepositoryId` (allow) |
 | `AWS::Cognito::UserPool` | yes | sdk-fallback-gap | `Arn` (GAP), `ProviderName` (GAP), `ProviderURL` (GAP), `UserPoolId` (allow) |
 | `AWS::Connect::Instance` | yes | sdk-fallback-gap | `Arn` (allow), `CreatedTime` (GAP), `Id` (GAP), `InstanceStatus` (GAP), `ServiceRole` (GAP) |
 | `AWS::DLM::LifecyclePolicy` | yes | sdk-fallback-gap | `Arn` (GAP), `PolicyId` (allow) |
-| `AWS::DocDB::DBCluster` | yes | sdk-fallback-gap | `ClusterResourceId` (GAP), `Endpoint` (GAP), `Id` (allow), `ReadEndpoint` (GAP), `ServerlessV2PlatformVersion` (GAP) |
+| `AWS::DocDB::DBCluster` | yes | sdk-fallback-gap | `ClusterResourceId` (GAP), `Endpoint` (GAP), `PortAsString` (GAP), `ReadEndpoint` (GAP), `ServerlessV2PlatformVersion` (GAP) |
 | `AWS::DocDB::DBInstance` | yes | sdk-fallback-gap | `Endpoint` (GAP), `Port` (GAP) |
 | `AWS::DocDB::DBSubnetGroup` | yes | no-computed-attr | _(none)_ |
 | `AWS::DynamoDB::GlobalTable` | yes | sdk-fallback-gap | `Arn` (GAP), `StreamArn` (GAP), `TableId` (GAP) |
@@ -197,7 +197,7 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::Events::Archive` | yes | sdk-fallback-gap | `Arn` (GAP) |
 | `AWS::Events::EventBus` | yes | sdk-fallback-gap | `Arn` (GAP) |
 | `AWS::Events::Rule` | yes | sdk-fallback-gap | `Arn` (allow), `RuleName` (GAP) |
-| `AWS::FSx::FileSystem` | yes | sdk-fallback-gap | `DNSName` (GAP), `Id` (allow), `LustreMountName` (GAP), `ResourceARN` (GAP), `RootVolumeId` (GAP) |
+| `AWS::FSx::FileSystem` | yes | sdk-fallback-gap | `DNSName` (GAP), `Id` (allow), `LustreMountName` (GAP), `OntapInterclusterIpAddresses` (GAP), `ResourceARN` (GAP), `RootVolumeId` (GAP) |
 | `AWS::Glue::Connection` | yes | enriched | `Name` (allow) |
 | `AWS::Glue::Crawler` | yes | no-computed-attr | _(none)_ |
 | `AWS::Glue::Database` | yes | no-computed-attr | _(none)_ |
@@ -233,7 +233,7 @@ SDK-backed types whose computed attribute is unenriched: only exposed on the #61
 | `AWS::Logs::Delivery` | yes | sdk-fallback-gap | `Arn` (GAP), `DeliveryDestinationType` (GAP), `DeliveryId` (allow) |
 | `AWS::Logs::DeliveryDestination` | yes | sdk-fallback-gap | `Arn` (GAP) |
 | `AWS::Logs::DeliverySource` | yes | sdk-fallback-gap | `Arn` (GAP), `ResourceArns` (GAP), `Service` (GAP), `Status` (GAP), `StatusReason` (GAP) |
-| `AWS::Logs::LogGroup` | yes | sdk-fallback-gap | `Arn` (GAP) |
+| `AWS::Logs::LogGroup` | yes | sdk-fallback-gap | `Arn` (GAP), `LogGroupArn` (GAP) |
 | `AWS::Neptune::DBCluster` | yes | sdk-fallback-gap | `ClusterResourceId` (GAP), `Endpoint` (GAP), `Port` (GAP), `ReadEndpoint` (GAP) |
 | `AWS::Neptune::DBInstance` | yes | sdk-fallback-gap | `Endpoint` (GAP), `Port` (GAP) |
 | `AWS::Neptune::DBSubnetGroup` | yes | no-computed-attr | _(none)_ |
