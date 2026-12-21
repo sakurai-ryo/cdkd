@@ -6,6 +6,18 @@
       "attributes": [
         "FailureReason"
       ]
+    },
+    {
+      "resourceType": "AWS::DocDB::DBCluster",
+      "attributes": [
+        "PortAsString"
+      ]
+    },
+    {
+      "resourceType": "AWS::FSx::FileSystem",
+      "attributes": [
+        "OntapInterclusterIpAddresses"
+      ]
     }
   ],
   "summary": {
@@ -14,7 +26,7 @@
     "noArnAttr": 71,
     "gap": 0,
     "knownGap": 0,
-    "refused": 1
+    "refused": 3
   },
   "types": [
     {
@@ -1022,6 +1034,10 @@
         {
           "name": "Arn",
           "status": "cached"
+        },
+        {
+          "name": "LogGroupArn",
+          "status": "construct-attribute"
         }
       ],
       "gaps": []
