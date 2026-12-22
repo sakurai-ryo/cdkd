@@ -6,7 +6,7 @@
     "noComputedAttr": 18,
     "unenrichedGap": 0,
     "sdkFallbackGap": 81,
-    "allowListedTypes": 91
+    "allowListedTypes": 90
   },
   "types": [
     {
@@ -807,12 +807,12 @@
       "bucket": "enriched",
       "sdkBacked": true,
       "readOnlyProperties": [
-        "Id"
+        "AnomalyDetectorId"
       ],
       "enrichedKeys": [],
       "attributes": [
         {
-          "name": "Id",
+          "name": "AnomalyDetectorId",
           "status": "allow-listed",
           "rationale": "primaryIdentifier == physicalId; resolves via the resolver physicalId fallback"
         }
@@ -988,7 +988,7 @@
       "readOnlyProperties": [
         "ClusterResourceId",
         "Endpoint",
-        "Id",
+        "PortAsString",
         "ReadEndpoint",
         "ServerlessV2PlatformVersion"
       ],
@@ -1003,9 +1003,8 @@
           "status": "gap"
         },
         {
-          "name": "Id",
-          "status": "allow-listed",
-          "rationale": "primaryIdentifier == physicalId; resolves via the resolver physicalId fallback"
+          "name": "PortAsString",
+          "status": "gap"
         },
         {
           "name": "ReadEndpoint",
@@ -1019,6 +1018,7 @@
       "gaps": [
         "ClusterResourceId",
         "Endpoint",
+        "PortAsString",
         "ReadEndpoint",
         "ServerlessV2PlatformVersion"
       ]
@@ -1924,6 +1924,7 @@
         "DNSName",
         "Id",
         "LustreMountName",
+        "OntapInterclusterIpAddresses",
         "ResourceARN",
         "RootVolumeId"
       ],
@@ -1943,6 +1944,10 @@
           "status": "gap"
         },
         {
+          "name": "OntapInterclusterIpAddresses",
+          "status": "gap"
+        },
+        {
           "name": "ResourceARN",
           "status": "gap"
         },
@@ -1954,6 +1959,7 @@
       "gaps": [
         "DNSName",
         "LustreMountName",
+        "OntapInterclusterIpAddresses",
         "ResourceARN",
         "RootVolumeId"
       ]
@@ -2778,17 +2784,23 @@
       "bucket": "sdk-fallback-gap",
       "sdkBacked": true,
       "readOnlyProperties": [
-        "Arn"
+        "Arn",
+        "LogGroupArn"
       ],
       "enrichedKeys": [],
       "attributes": [
         {
           "name": "Arn",
           "status": "gap"
+        },
+        {
+          "name": "LogGroupArn",
+          "status": "gap"
         }
       ],
       "gaps": [
-        "Arn"
+        "Arn",
+        "LogGroupArn"
       ]
     },
     {
