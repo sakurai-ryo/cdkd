@@ -233,7 +233,7 @@ export const READ_ONLY_PATHS_SNAPSHOT: ReadonlyMap<
     ],
   ],
   ['AWS::APIPortal::PortalPublication', []],
-  ['AWS::APIPortal::Product', [['ProductArn'], ['ProductId'], ['UpdatedAt']]],
+  ['AWS::APIPortal::Product', [['ProductArn'], ['ProductId'], ['Status'], ['UpdatedAt']]],
   [
     'AWS::APIPortal::ProductApiPage',
     [
@@ -1670,6 +1670,7 @@ export const READ_ONLY_PATHS_SNAPSHOT: ReadonlyMap<
   ['AWS::Connect::AgentStatus', [['AgentStatusArn'], ['LastModifiedRegion'], ['LastModifiedTime']]],
   ['AWS::Connect::ApprovedOrigin', []],
   ['AWS::Connect::ContactFlow', [['ContactFlowArn']]],
+  ['AWS::Connect::ContactFlowAlias', [['AliasId'], ['ContactFlowAliasArn']]],
   ['AWS::Connect::ContactFlowModule', [['ContactFlowModuleArn'], ['Status']]],
   ['AWS::Connect::ContactFlowModuleAlias', [['AliasId'], ['ContactFlowModuleAliasARN']]],
   [
@@ -5953,6 +5954,7 @@ export const READ_ONLY_PATHS_SNAPSHOT: ReadonlyMap<
       ['Namespace', 'NamespaceId'],
       ['Namespace', 'NamespaceName'],
       ['Namespace', 'Status'],
+      ['SystemTableIntegration', 'S3TableNamespace'],
     ],
   ],
   [
