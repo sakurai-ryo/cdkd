@@ -138,7 +138,14 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
     ],
   ],
   ['AWS::APIPortal::Portal', ['Tags[]']],
-  ['AWS::APIPortal::Product', ['Tags[]']],
+  [
+    'AWS::APIPortal::Product',
+    [
+      'ApiSelectionConfiguration.RuleFilters.Values[]',
+      'ApiSelectionConfiguration.RuleFilters[]',
+      'Tags[]',
+    ],
+  ],
   ['AWS::APIPortal::ProductApiPage', ['Tags[]']],
   ['AWS::APIPortal::ProductManagedApiAssociation', ['ManagedApiIds[]']],
   ['AWS::APIPortal::ProductPage', ['Tags[]']],
@@ -1203,6 +1210,8 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
   ['AWS::Config::Connector', ['Tags[]']],
   ['AWS::Config::OrganizationConfigRule', ['Tags[]']],
   ['AWS::Connect::AgentStatus', ['Tags[]']],
+  ['AWS::Connect::AnalyticsDashboard', ['Tags[]']],
+  ['AWS::Connect::AnalyticsWidget', ['Tags[]']],
   ['AWS::Connect::ContactFlow', ['Tags[]']],
   ['AWS::Connect::ContactFlowModule', ['Tags[]']],
   ['AWS::Connect::DataTable', ['Tags[]']],
@@ -3329,7 +3338,7 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
   ['AWS::MediaPackageV2::ChannelGroup', ['Tags[]']],
   ['AWS::MediaPackageV2::OriginEndpoint', ['Tags[]']],
   ['AWS::MediaTailor::Channel', ['LogConfiguration.LogTypes[]', 'Outputs[]', 'Tags[]']],
-  ['AWS::MediaTailor::Function', ['Tags[]']],
+  ['AWS::MediaTailor::Function', ['HlsTagProcessorConfiguration.TagFilter[]', 'Tags[]']],
   ['AWS::MediaTailor::LiveSource', ['Tags[]']],
   [
     'AWS::MediaTailor::PlaybackConfiguration',
@@ -3824,6 +3833,7 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
       'Namespace.IamRoles[]',
       'Namespace.LogExports[]',
       'SnapshotCopyConfigurations[]',
+      'SystemTableIntegration.SystemTables[]',
       'Tags[]',
     ],
   ],
@@ -3928,7 +3938,7 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
   ['AWS::Route53Resolver::OutpostResolver', ['Tags[]']],
   [
     'AWS::Route53Resolver::ResolverEndpoint',
-    ['IpAddresses[]', 'Protocols[]', 'SecurityGroupIds[]', 'Tags[]'],
+    ['IpAddresses[]', 'Protocols[]', 'SecurityGroupIds[]', 'Tags[]', 'UpdateIpAddresses[]'],
   ],
   ['AWS::Route53Resolver::ResolverQueryLoggingConfig', ['Tags[]']],
   ['AWS::Route53Resolver::ResolverRule', ['Tags[]', 'TargetIps[]']],
@@ -4401,7 +4411,16 @@ export const UNORDERED_PATHS_SNAPSHOT: ReadonlyMap<string, readonly string[]> = 
   ['AWS::Textract::Adapter', ['FeatureTypes[]', 'Tags[]']],
   ['AWS::Timestream::Database', ['Tags[]']],
   ['AWS::Timestream::InfluxDBBackup', ['Tags[]', 'VpcSecurityGroupIds[]', 'VpcSubnetIds[]']],
-  ['AWS::Timestream::InfluxDBCluster', ['Tags[]', 'VpcSecurityGroupIds[]', 'VpcSubnetIds[]']],
+  [
+    'AWS::Timestream::InfluxDBCluster',
+    [
+      'DeploymentConfiguration.InfluxDBv3Enterprise.NodeGroups.InstanceModes[]',
+      'DeploymentConfiguration.InfluxDBv3Enterprise.NodeGroups[]',
+      'Tags[]',
+      'VpcSecurityGroupIds[]',
+      'VpcSubnetIds[]',
+    ],
+  ],
   ['AWS::Timestream::InfluxDBInstance', ['Tags[]', 'VpcSecurityGroupIds[]', 'VpcSubnetIds[]']],
   [
     'AWS::Timestream::ScheduledQuery',
