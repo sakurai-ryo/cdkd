@@ -2596,7 +2596,7 @@
     }
   ],
   "population": {
-    "types": 1864,
+    "types": 1867,
     "measured": 342,
     "schemaNoMutable": [
       "AWS::ACMPCA::Certificate",
@@ -2714,7 +2714,6 @@
       "AWS::EC2::RouteServerPeer",
       "AWS::EC2::RouteServerPropagation",
       "AWS::EC2::RouteTable",
-      "AWS::EC2::SecondaryNetwork",
       "AWS::EC2::SecurityGroupVpcAssociation",
       "AWS::EC2::Snapshot",
       "AWS::EC2::SubnetCidrBlock",

@@ -76,7 +76,7 @@ export const PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<string, stri
   ],
   [
     'AWS::BedrockAgentCore::Evaluator',
-    '{"EvaluatorConfig":"object","EvaluatorConfig.CodeBased":"object","EvaluatorConfig.CodeBased.LambdaConfig":"object","EvaluatorConfig.Derived":"object","EvaluatorConfig.Derived.ModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.AdditionalModelRequestFields":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig.StopSequences":"array","EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig.Reasoning":"object","EvaluatorConfig.LlmAsAJudge":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.AdditionalModelRequestFields":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig.StopSequences":"array","EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig.Reasoning":"object","EvaluatorConfig.LlmAsAJudge.RatingScale":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.Categorical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.Categorical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Categorical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Categorical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Numerical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Numerical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.Numerical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.Numerical[]":"object","Tags":"array","Tags[]":"object"}',
+    '{"EvaluatorConfig":"object","EvaluatorConfig.CodeBased":"object","EvaluatorConfig.CodeBased.LambdaConfig":"object","EvaluatorConfig.Derived":"object","EvaluatorConfig.Derived.ModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.AdditionalModelRequestFields":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig":"object","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig.StopSequences":"array","EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.PromptCachingConfig":"object","EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig":"object","EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig.PromptCachingConfig":"object","EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig.Reasoning":"object","EvaluatorConfig.LlmAsAJudge":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.AdditionalModelRequestFields":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.InferenceConfig.StopSequences":"array","EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.PromptCachingConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig.PromptCachingConfig":"object","EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig.Reasoning":"object","EvaluatorConfig.LlmAsAJudge.RatingScale":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.Categorical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.Categorical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Categorical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Categorical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Numerical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional[].DimensionRatingScale.Numerical[]":"object","EvaluatorConfig.LlmAsAJudge.RatingScale.Numerical":"array","EvaluatorConfig.LlmAsAJudge.RatingScale.Numerical[]":"object","Tags":"array","Tags[]":"object"}',
   ],
   [
     'AWS::BedrockAgentCore::Runtime',
@@ -605,7 +605,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::APIPortal::Product',
-    '{"ApiSelectionConfiguration":{"$":"object"},"Tags":{"$":"array","[]":{"$":"object"}}}',
+    '{"ApiSelectionConfiguration":{"$":"object","RuleFilters":{"$":"array","[]":{"$":"object","Values":{"$":"array"}}}},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
   [
     'AWS::APIPortal::ProductApiPage',
@@ -805,10 +805,6 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   [
     'AWS::AuditManager::Assessment',
     '{"AssessmentReportsDestination":{"$":"object"},"AwsAccount":{"$":"object"},"Delegations":{"$":"array","[]":{"$":"object"}},"Roles":{"$":"array","[]":{"$":"object"}},"Scope":{"$":"object","AwsAccounts":{"$":"array","[]":{"$":"object"}},"AwsServices":{"$":"array","[]":{"$":"object"}}},"Tags":{"$":"array","[]":{"$":"object"}}}',
-  ],
-  [
-    'AWS::AuditManager::AssessmentFramework',
-    '{"ControlSets":{"$":"array","[]":{"$":"object","Controls":{"$":"array","[]":{"$":"object"}}}},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
   [
     'AWS::AutoScaling::LaunchConfiguration',
@@ -1624,7 +1620,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::Connect::TestCase',
-    '{"EntryPoint":{"$":"object","ChatEntryPointParameters":{"$":"object"},"VoiceCallEntryPointParameters":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
+    '{"EntryPoint":{"$":"object","ChatEntryPointParameters":{"$":"object"},"VoiceCallEntryPointParameters":{"$":"object","TranscriptionLanguageCodes":{"$":"array"}}},"SyntheticCustomerConfiguration":{"$":"object","Persona":{"$":"object"},"Scenario":{"$":"object","KnownInputs":{"$":"array","[]":{"$":"object"}},"StopConditions":{"$":"object"}}},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
   ['AWS::Connect::TrafficDistributionGroup', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   ['AWS::Connect::UseCase', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
@@ -2117,10 +2113,6 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
     'AWS::EC2::RouteServerPeer',
     '{"BgpOptions":{"$":"object"},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
-  [
-    'AWS::EC2::SecondaryNetwork',
-    '{"Ipv4CidrBlockAssociations":{"$":"array","[]":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
-  ],
   ['AWS::EC2::Snapshot', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   [
     'AWS::EC2::SpotFleet',
@@ -2217,7 +2209,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ['AWS::EC2::VPNConcentrator', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   [
     'AWS::EC2::VPNConnection',
-    '{"Tags":{"$":"array","[]":{"$":"object"}},"VpnTunnelOptionsSpecifications":{"$":"array","[]":{"$":"object","IKEVersions":{"$":"array","[]":{"$":"object"}},"LogOptions":{"$":"object","CloudwatchLogOptions":{"$":"object"}},"Phase1AdditionalKeyExchanges":{"$":"array"},"Phase1DHGroupNumbers":{"$":"array","[]":{"$":"object"}},"Phase1EncryptionAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase1IntegrityAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase2AdditionalKeyExchanges":{"$":"array"},"Phase2DHGroupNumbers":{"$":"array","[]":{"$":"object"}},"Phase2EncryptionAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase2IntegrityAlgorithms":{"$":"array","[]":{"$":"object"}}}}}',
+    '{"Tags":{"$":"array","[]":{"$":"object"}},"VpnTunnelOptionsSpecifications":{"$":"array","[]":{"$":"object","IKEVersions":{"$":"array","[]":{"$":"object"}},"LogOptions":{"$":"object","CloudwatchLogOptions":{"$":"object"}},"Phase1AdditionalKeyExchanges":{"$":"array","[]":{"$":"object","KeyExchangeMethods":{"$":"array","[]":{"$":"object"}}}},"Phase1DHGroupNumbers":{"$":"array","[]":{"$":"object"}},"Phase1EncryptionAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase1IntegrityAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase2AdditionalKeyExchanges":{"$":"array","[]":{"$":"object","KeyExchangeMethods":{"$":"array","[]":{"$":"object"}}}},"Phase2DHGroupNumbers":{"$":"array","[]":{"$":"object"}},"Phase2EncryptionAlgorithms":{"$":"array","[]":{"$":"object"}},"Phase2IntegrityAlgorithms":{"$":"array","[]":{"$":"object"}}}}}',
   ],
   ['AWS::EC2::VPNGateway', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   [
@@ -3360,7 +3352,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::MediaTailor::Function',
-    '{"AwsServiceRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}},"ConcurrentExecutorConfiguration":{"$":"object","FunctionList":{"$":"array","[]":{"$":"object"}},"Output":{"$":"object"}},"CustomOutputConfiguration":{"$":"object","Output":{"$":"object"}},"HttpRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}},"SequentialExecutorConfiguration":{"$":"object","FunctionList":{"$":"array","[]":{"$":"object"}},"Output":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}},"VastRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}}}',
+    '{"AwsServiceRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}},"ConcurrentExecutorConfiguration":{"$":"object","FunctionList":{"$":"array","[]":{"$":"object"}},"Output":{"$":"object"}},"CustomOutputConfiguration":{"$":"object","Output":{"$":"object"}},"DashNodeProcessorConfiguration":{"$":"object","NodeFilter":{"$":"array"},"Output":{"$":"object"}},"HlsTagProcessorConfiguration":{"$":"object","Output":{"$":"object"},"TagFilter":{"$":"array"}},"HttpRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}},"SequentialExecutorConfiguration":{"$":"object","FunctionList":{"$":"array","[]":{"$":"object"}},"Output":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}},"VastRequestConfiguration":{"$":"object","Cache":{"$":"object"},"Headers":{"$":"object"},"Output":{"$":"object"}}}',
   ],
   [
     'AWS::MediaTailor::LiveSource',
@@ -3368,7 +3360,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::MediaTailor::PlaybackConfiguration',
-    '{"AdConditioningConfiguration":{"$":"object"},"AdDecisionServerConfiguration":{"$":"object","HttpRequest":{"$":"object","Headers":{"$":"object"}},"VastResponse":{"$":"object"}},"AdsPersonalizationConcurrency":{"$":"object"},"AdsPersonalizationTimeouts":{"$":"object"},"AvailSuppression":{"$":"object"},"BeaconingConfiguration":{"$":"object","ClientSide":{"$":"object","AdditionalEventTypes":{"$":"array"}}},"Bumper":{"$":"object"},"CdnConfiguration":{"$":"object"},"DashConfiguration":{"$":"object"},"FunctionMapping":{"$":"object"},"HlsConfiguration":{"$":"object"},"LivePreRollConfiguration":{"$":"object","AdDecisionServerConfiguration":{"$":"object","VastResponse":{"$":"object"}}},"LogConfiguration":{"$":"object","AdsInteractionLog":{"$":"object","ExcludeEventTypes":{"$":"array"},"PublishOptInEventTypes":{"$":"array"}},"EnabledLoggingStrategies":{"$":"array"},"ManifestServiceInteractionLog":{"$":"object","ExcludeEventTypes":{"$":"array"}}},"ManifestProcessingRules":{"$":"object","AdMarkerPassthrough":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
+    '{"AdConditioningConfiguration":{"$":"object"},"AdDecisionServerConfiguration":{"$":"object","HttpRequest":{"$":"object","Headers":{"$":"object"}},"VastResponse":{"$":"object"}},"AdsPersonalizationConcurrency":{"$":"object"},"AdsPersonalizationTimeouts":{"$":"object"},"AvailSuppression":{"$":"object"},"BeaconingConfiguration":{"$":"object","ClientSide":{"$":"object","AdditionalEventTypes":{"$":"array"}}},"Bumper":{"$":"object"},"CdnConfiguration":{"$":"object"},"DashConfiguration":{"$":"object"},"FunctionMapping":{"$":"object"},"HlsConfiguration":{"$":"object"},"LivePreRollConfiguration":{"$":"object","AdDecisionServerConfiguration":{"$":"object","VastResponse":{"$":"object"}}},"LogConfiguration":{"$":"object","AdsInteractionLog":{"$":"object","ExcludeEventTypes":{"$":"array"},"PublishOptInEventTypes":{"$":"array"}},"EnabledLoggingStrategies":{"$":"array"},"ManifestServiceInteractionLog":{"$":"object","ExcludeEventTypes":{"$":"array"},"PublishOptInEventTypes":{"$":"array"}}},"ManifestProcessingRules":{"$":"object","AdMarkerPassthrough":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
   [
     'AWS::MediaTailor::PrefetchSchedule',
@@ -4031,7 +4023,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::RedshiftServerless::Namespace',
-    '{"IamRoles":{"$":"array"},"LogExports":{"$":"array"},"Namespace":{"$":"object","IamRoles":{"$":"array"},"LogExports":{"$":"array"}},"NamespaceResourcePolicy":{"$":"object"},"SnapshotCopyConfigurations":{"$":"array","[]":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
+    '{"IamRoles":{"$":"array"},"LogExports":{"$":"array"},"Namespace":{"$":"object","IamRoles":{"$":"array"},"LogExports":{"$":"array"}},"NamespaceResourcePolicy":{"$":"object"},"SnapshotCopyConfigurations":{"$":"array","[]":{"$":"object"}},"SystemTableIntegration":{"$":"object","SystemTables":{"$":"array"}},"Tags":{"$":"array","[]":{"$":"object"}}}',
   ],
   [
     'AWS::RedshiftServerless::Snapshot',
@@ -4169,7 +4161,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ['AWS::Route53Resolver::OutpostResolver', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   [
     'AWS::Route53Resolver::ResolverEndpoint',
-    '{"IpAddresses":{"$":"array","[]":{"$":"object"}},"Protocols":{"$":"array"},"SecurityGroupIds":{"$":"array"},"Tags":{"$":"array","[]":{"$":"object"}}}',
+    '{"IpAddresses":{"$":"array","[]":{"$":"object"}},"Protocols":{"$":"array"},"SecurityGroupIds":{"$":"array"},"Tags":{"$":"array","[]":{"$":"object"}},"UpdateIpAddresses":{"$":"array","[]":{"$":"object"}}}',
   ],
   [
     'AWS::Route53Resolver::ResolverRule',
@@ -4541,7 +4533,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::SES::ContactList',
-    '{"Tags":{"$":"array","[]":{"$":"object"}},"Topics":{"$":"array","[]":{"$":"object"}}}',
+    '{"AttributesSchema":{"$":"object"},"Tags":{"$":"array","[]":{"$":"object"}},"Topics":{"$":"array","[]":{"$":"object"}}}',
   ],
   ['AWS::SES::CustomVerificationEmailTemplate', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
   ['AWS::SES::DedicatedIpPool', '{"Tags":{"$":"array","[]":{"$":"object"}}}'],
@@ -4747,7 +4739,7 @@ export const CFN_REFUSED_PROPERTY_SHAPES: ReadonlyMap<string, string> = new Map<
   ],
   [
     'AWS::Timestream::InfluxDBCluster',
-    '{"LogDeliveryConfiguration":{"$":"object","S3Configuration":{"$":"object"}},"MaintenanceSchedule":{"$":"object"},"MemberModeCounts":{"$":"array","[]":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}},"VpcSecurityGroupIds":{"$":"array"},"VpcSubnetIds":{"$":"array"}}',
+    '{"DeploymentConfiguration":{"$":"object","InfluxDBv3Enterprise":{"$":"object","NodeGroups":{"$":"array","[]":{"$":"object","InstanceModes":{"$":"array"}}}}},"LogDeliveryConfiguration":{"$":"object","S3Configuration":{"$":"object"}},"MaintenanceSchedule":{"$":"object"},"MemberModeCounts":{"$":"array","[]":{"$":"object"}},"Tags":{"$":"array","[]":{"$":"object"}},"VpcSecurityGroupIds":{"$":"array"},"VpcSubnetIds":{"$":"array"}}',
   ],
   [
     'AWS::Timestream::InfluxDBInstance',

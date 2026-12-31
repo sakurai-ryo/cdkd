@@ -130,10 +130,26 @@ export const NESTED_REQUIRED: ReadonlyMap<string, ReadonlyMap<string, readonly s
       ['EvaluatorConfig.CodeBased.LambdaConfig', ['LambdaArn']],
       ['EvaluatorConfig.Derived', ['BaseEvaluatorId', 'ModelConfig']],
       ['EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig', ['ModelId']],
+      [
+        'EvaluatorConfig.Derived.ModelConfig.BedrockEvaluatorModelConfig.PromptCachingConfig',
+        ['Mode'],
+      ],
       ['EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig', ['ModelId']],
+      [
+        'EvaluatorConfig.Derived.ModelConfig.ResponsesEvaluatorModelConfig.PromptCachingConfig',
+        ['Mode'],
+      ],
       ['EvaluatorConfig.LlmAsAJudge', ['Instructions', 'ModelConfig', 'RatingScale']],
       ['EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig', ['ModelId']],
+      [
+        'EvaluatorConfig.LlmAsAJudge.ModelConfig.BedrockEvaluatorModelConfig.PromptCachingConfig',
+        ['Mode'],
+      ],
       ['EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig', ['ModelId']],
+      [
+        'EvaluatorConfig.LlmAsAJudge.ModelConfig.ResponsesEvaluatorModelConfig.PromptCachingConfig',
+        ['Mode'],
+      ],
       ['EvaluatorConfig.LlmAsAJudge.RatingScale.Categorical', ['Definition', 'Label']],
       [
         'EvaluatorConfig.LlmAsAJudge.RatingScale.MultiDimensional',
@@ -2415,10 +2431,6 @@ export const CFN_REFUSED_NESTED_REQUIRED: ReadonlyMap<string, string> = new Map<
   ],
   ['AWS::AuditManager::Assessment', '{"Tags":{"$":["Key","Value"]}}'],
   [
-    'AWS::AuditManager::AssessmentFramework',
-    '{"ControlSets":{"$":["Controls","Name"],"Controls":{"$":["Id"]}},"Tags":{"$":["Key","Value"]}}',
-  ],
-  [
     'AWS::AutoScaling::AutoScalingGroup',
     '{"AvailabilityZoneImpairmentPolicy":{"$":["ImpairedZoneHealthCheckBehavior","ZonalShiftEnabled"]},"CapacityReservationSpecification":{"$":["CapacityReservationPreference"]},"LaunchTemplate":{"$":["Version"]},"LifecycleHookSpecificationList":{"$":["LifecycleHookName","LifecycleTransition"]},"MetricsCollection":{"$":["Granularity"]},"MixedInstancesPolicy":{"$":["LaunchTemplate"],"InstancesDistribution":{"DistributionSegments":{"$":["TargetCapacityTypes"]}},"LaunchTemplate":{"$":["LaunchTemplateSpecification"],"LaunchTemplateSpecification":{"$":["Version"]},"Overrides":{"InstanceRequirements":{"$":["MemoryMiB","VCpuCount"]},"LaunchTemplateSpecification":{"$":["Version"]}}}},"NotificationConfiguration":{"$":["TopicARN"]},"NotificationConfigurations":{"$":["TopicARN"]},"Tags":{"$":["Key","PropagateAtLaunch","Value"]},"TrafficSources":{"$":["Identifier","Type"]}}',
   ],
@@ -3453,7 +3465,6 @@ export const CFN_REFUSED_NESTED_REQUIRED: ReadonlyMap<string, string> = new Map<
   ['AWS::EC2::RouteServerEndpoint', '{"Tags":{"$":["Key","Value"]}}'],
   ['AWS::EC2::RouteServerPeer', '{"Tags":{"$":["Key","Value"]}}'],
   ['AWS::EC2::RouteTable', '{"Tags":{"$":["Key","Value"]}}'],
-  ['AWS::EC2::SecondaryNetwork', '{"Tags":{"$":["Key","Value"]}}'],
   ['AWS::EC2::Snapshot', '{"Tags":{"$":["Key","Value"]}}'],
   [
     'AWS::EC2::SpotFleet',
